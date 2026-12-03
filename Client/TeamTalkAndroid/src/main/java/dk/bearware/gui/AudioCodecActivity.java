@@ -36,7 +36,7 @@ import dk.bearware.data.MapAdapter;
 
 import android.app.Activity;
 import android.app.ActionBar;
-import android.app.Fragment;
+import androidx.fragment.app.Fragment;
 import android.app.FragmentManager;
 import android.app.FragmentTransaction;
 import android.content.Intent;
