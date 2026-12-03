@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dk.bearware.gui"
-    android:versionCode="81"
-    android:versionName="5.4">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- RECORD_AUDIO is needed to create an audio recorder -->
-    <uses-permission android:name="android.permission.RECORD_AUDIO"></uses-permission> <!-- MODIFY_AUDIO_SETTINGS is needed to use audio effects such as environmental reverb -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"></uses-permission>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"></uses-permission>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"></uses-permission>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"></uses-permission> <!-- MODIFY_AUDIO_SETTINGS is needed to use audio effects such as environmental reverb -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"></uses-permission>
     <!--
          INTERNET is needed to use a URI-based audio player, depending
@@ -28,6 +28,7 @@
         <!-- android:debuggable="false" -->
         <activity
             android:name=".ServerListActivity"
+            android:exported="true"
             android:icon="@drawable/teamtalk_blue"
             android:label="@string/title_activity_server_list"
             android:launchMode="singleTop">
@@ -66,6 +67,7 @@
 
         <service
             android:name="dk.bearware.backend.TeamTalkService"
+            android:foregroundServiceType="microphone"
             android:stopWithTask="true" />
 
         <activity
@@ -89,7 +91,9 @@
             android:name=".FilePickerActivity"
             android:label="@string/title_activity_filepicker"></activity>
 
-        <receiver android:name=".MediaButtonEventReceiver">
+        <receiver
+            android:name=".MediaButtonEventReceiver"
+            android:exported="true">
             <intent-filter android:priority="2147483647">
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
