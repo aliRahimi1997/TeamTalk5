@@ -19,6 +19,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Build TeamTalk5.jar from TeamTalkJNI
+        run: |
+          mkdir -p Library/TeamTalkJNI/build_classes Client/TeamTalkAndroid/libs
+          find Library/TeamTalkJNI/src -name "*.java" > sources.txt
+          javac -source 8 -target 8 -d Library/TeamTalkJNI/build_classes @sources.txt
+          jar cf Client/TeamTalkAndroid/libs/TeamTalk5.jar -C Library/TeamTalkJNI/build_classes .
+
       - name: Grant execute permission for gradlew
         working-directory: Client/TeamTalkAndroid
         run: chmod +x gradlew
