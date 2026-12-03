@@ -34,10 +34,10 @@ import dk.bearware.SpeexConstants;
 import dk.bearware.SpeexVBRCodec;
 import dk.bearware.data.MapAdapter;
 
-import android.app.Activity;
+import androidx.fragment.app.FragmentActivity;
 import android.app.ActionBar;
 import androidx.fragment.app.Fragment;
-import android.app.FragmentManager;
+import androidx.fragment.app.FragmentManager;
 import android.app.FragmentTransaction;
 import android.content.Intent;
 import androidx.fragment.app.FragmentPagerAdapter;
@@ -53,7 +53,7 @@ import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-public class AudioCodecActivity extends Activity implements
+public class AudioCodecActivity extends FragmentActivity implements
     ActionBar.TabListener {
 
     static final int TAB_OPUS       = 0,
@@ -113,7 +113,7 @@ public class AudioCodecActivity extends Activity implements
         
         // Create the adapter that will return a fragment for each of the three
         // primary sections of the activity.
-        mSectionsPagerAdapter = new SectionsPagerAdapter(getFragmentManager());
+        mSectionsPagerAdapter = new SectionsPagerAdapter(getSupportFragmentManager());
 
         // Set up the ViewPager with the sections adapter.
         mViewPager = (ViewPager) findViewById(R.id.pager);
