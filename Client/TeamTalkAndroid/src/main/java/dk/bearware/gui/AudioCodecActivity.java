@@ -34,6 +34,7 @@ import dk.bearware.SpeexConstants;
 import dk.bearware.SpeexVBRCodec;
 import dk.bearware.data.MapAdapter;
 
+import android.app.Activity;
 import androidx.fragment.app.FragmentActivity;
 import android.app.ActionBar;
 import androidx.fragment.app.Fragment;
